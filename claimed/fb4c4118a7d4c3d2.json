@@ -10,5 +10,6 @@
   "complainantAddress": "Perumal koil Street, noombal.",
   "reporter": "Mohan, Rajkham Orchid Apartments Secretary.",
   "phone": "9840258979",
-  "hasPhoto": false
+  "hasPhoto": false,
+  "claimed_by_chat_id": 9249864313
 }
