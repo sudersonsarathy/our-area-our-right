@@ -11,5 +11,7 @@
   "reporter": "Mohan R",
   "phone": "9840258979",
   "hasPhoto": false,
-  "claimed_by_chat_id": 9249864313
+  "claimed_by_chat_id": 9249864313,
+  "outcome": "superseded",
+  "outcome_detail": "replaced by f4414bc90008fc6c"
 }
