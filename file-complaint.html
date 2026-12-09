@@ -348,14 +348,27 @@
   </div>
 
   <div class="card result-card" id="autoCard">
-    <strong>Your complaint is queued.</strong>
-    <p class="hint" style="margin-top:8px; font-size:14px;">One last step - Telegram only lets our bot
-      message people who've messaged it first, so send this one short confirmation message. After that,
-      everything (drafting, the OTP step, filing) happens automatically - you won't need to retype
-      anything.</p>
-    <a class="btn btn-primary" id="claimBtn" href="#" target="_blank" rel="noopener" style="margin-top:14px;">Confirm on Telegram</a>
-    <p class="hint" style="margin-top:8px;">If the button doesn't open Telegram with the message ready, send
-      this to the bot yourself: <strong id="claimCodeText"></strong></p>
+    <strong>Your complaint has been submitted.</strong>
+
+    <div id="tgLinked" style="display:none; margin-top:12px; padding:12px 14px; border-radius:8px; background:#e8f5e9; border:1px solid #66bb6a; color:#1b5e20;">
+      <strong>&#10004; Your mobile number is connected to our Telegram bot.</strong>
+      <p style="margin:6px 0 0; font-size:14px;">Our bot is sending your complaint details to your Telegram
+        chat within a minute, followed by the official draft. Open Telegram, check the draft and reply
+        APPROVE to file it.</p>
+      <a class="btn btn-primary" id="openBotBtn" href="#" target="_blank" rel="noopener" style="margin-top:12px;">Open Telegram</a>
+    </div>
+
+    <div id="tgNotLinked" style="margin-top:12px;">
+      <div style="padding:12px 14px; border-radius:8px; background:#fff3e0; border:1px solid #ffa726; color:#8a4b00;">
+        <strong id="tgNotLinkedTitle">&#10006; Your mobile number is not connected to our Telegram bot yet.</strong>
+        <p style="margin:6px 0 0; font-size:14px;">Telegram only lets our bot message people who have
+          messaged it first, so send this one short confirmation message. After that, the drafting, the
+          OTP step and the filing all happen in your Telegram chat, and you won't need to retype anything.</p>
+      </div>
+      <a class="btn btn-primary" id="claimBtn" href="#" target="_blank" rel="noopener" style="margin-top:14px;">Confirm on Telegram</a>
+      <p class="hint" style="margin-top:8px;">If the button doesn't open Telegram with the message ready, send
+        this to the bot yourself: <strong id="claimCodeText"></strong></p>
+    </div>
     <p class="note" id="autoPhotoNote">Since you said you have a photo/video: the website can't attach one
       yet, so this will be filed without it - message Suderson directly if it's important to add.</p>
     <p class="note">What you submitted:</p>
@@ -488,6 +501,14 @@
         var claimText = "CLAIM " + data.id + " " + data.pin;
         document.getElementById("claimBtn").href = "https://t.me/" + BOT_USERNAME + "?text=" + encodeURIComponent(claimText);
         document.getElementById("claimCodeText").textContent = claimText;
+        var linked = data.telegramLinked === true;
+        document.getElementById("tgLinked").style.display = linked ? "block" : "none";
+        document.getElementById("tgNotLinked").style.display = linked ? "none" : "block";
+        document.getElementById("openBotBtn").href = "https://t.me/" + BOT_USERNAME;
+        if (data.telegramLinked !== true && data.telegramLinked !== false) {
+          document.getElementById("tgNotLinkedTitle").textContent =
+            "We couldn't check whether your number is connected to our Telegram bot.";
+        }
         document.getElementById("autoPhotoNote").style.display = hasPhoto ? "block" : "none";
         showCard("autoCard");
       })

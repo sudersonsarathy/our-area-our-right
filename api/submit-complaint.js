@@ -141,5 +141,33 @@ module.exports = async (req, res) => {
     return;
   }
 
-  res.status(200).json({ ok: true, id, pin });
+  const telegramLinked = await isTelegramLinked(payload.phone, repo, token);
+  res.status(200).json({ ok: true, id, pin, telegramLinked });
 };
+
+// Is this mobile number already linked to a chat with the CM Cell bot? The
+// bot publishes telegram_linked.json - HMAC-SHA256(WEB_LINK_KEY, 10-digit
+// mobile) for every linked number - so no phone number or chat id is ever
+// public. Returns true/false, or null when it can't tell (key not set,
+// GitHub unreachable) so the page can fall back to the Telegram button.
+async function isTelegramLinked(phone, repo, token) {
+  const key = process.env.WEB_LINK_KEY;
+  const match = String(phone || "").replace(/[\s-]/g, "").match(/([6-9]\d{9})$/);
+  if (!key || !match) return null;
+  const hash = crypto.createHmac("sha256", key).update(match[1]).digest("hex");
+  try {
+    const r = await fetch(`https://api.github.com/repos/${repo}/contents/telegram_linked.json`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "User-Agent": "our-area-our-right-complaint-form",
+        Accept: "application/vnd.github.raw+json",
+      },
+    });
+    if (r.status === 404) return false;
+    if (!r.ok) return null;
+    const data = await r.json();
+    return Array.isArray(data.linked) && data.linked.includes(hash);
+  } catch (e) {
+    return null;
+  }
+}
