@@ -10,5 +10,6 @@
   "complainantAddress": "Rajkham Orchid Apartments, Perumal koil Street, Noombal, Chennai - 77",
   "reporter": "Mohan R",
   "phone": "9840258979",
-  "hasPhoto": false
+  "hasPhoto": false,
+  "claimed_by_chat_id": 9249864313
 }
