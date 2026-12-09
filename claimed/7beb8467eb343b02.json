@@ -10,5 +10,6 @@
   "complainantAddress": "Plot 33, Sri Devi Nagar\nS2, Shree PArthas",
   "reporter": "Suderson",
   "phone": "9789037397",
-  "hasPhoto": false
+  "hasPhoto": false,
+  "claimed_by_chat_id": 7819580462
 }
